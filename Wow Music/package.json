@@ -1,0 +1,16 @@
+{
+  "name": "wow-music",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Customizable music streaming platform (Spotify & Amazon Music inspired) with dynamic theming, Web Audio EQ/crossfade engine, HTTP Range streaming, SSE sync, and React Native mobile starter.",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node apps/api/src/server.mjs",
+    "dev": "node --watch apps/api/src/server.mjs",
+    "seed": "node apps/api/src/seed.mjs --force",
+    "test": "node --test apps/api/tests/*.test.mjs"
+  }
+}

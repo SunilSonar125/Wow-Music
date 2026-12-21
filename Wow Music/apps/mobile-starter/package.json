@@ -1,0 +1,18 @@
+{
+  "name": "@wow-music/mobile-starter",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Reference React Native (TypeScript) mobile architecture starter for Wow Music.",
+  "main": "src/audio/PlaybackService.ts",
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-native": "^0.77.0",
+    "react-native-track-player": "^4.1.1",
+    "react-native-image-colors": "^2.4.0",
+    "react-native-mmkv": "^3.1.0",
+    "zustand": "^5.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0"
+  }
+}

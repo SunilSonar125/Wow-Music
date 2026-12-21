@@ -1,0 +1,21 @@
+{
+  "name": "Wow Music",
+  "short_name": "Wow Music",
+  "description": "Customizable music streaming with dynamic artwork themes, 5-band EQ, crossfade, and offline playback.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0A0A0D",
+  "theme_color": "#9EDB32",
+  "icons": [
+    {
+      "src": "/assets/wow-music-logo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/wow-music-logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

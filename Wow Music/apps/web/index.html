@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-density="comfortable">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0A0A0D" />
+  <title>Wow Music — Customizable Streaming</title>
+  <link rel="icon" type="image/png" href="/assets/wow-music-logo.png" />
+  <link rel="apple-touch-icon" href="/assets/wow-music-logo.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="ambient-glow" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Left Sidebar (Desktop) -->
+    <aside class="sidebar" aria-label="Primary navigation">
+      <div class="brand">
+        <img src="/assets/wow-music-logo.png" alt="Wow Music" class="brand-logo-img" />
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="home">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+          <span>Home</span>
+        </button>
+        <button class="nav-item" data-view="search">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <span>Search</span>
+        </button>
+        <button class="nav-item" data-view="singers">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg>
+          <span>Singers</span>
+        </button>
+        <button class="nav-item" data-view="library">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5M9 19V5M14 19l5-14"/></svg>
+          <span>Library</span>
+        </button>
+        <button class="nav-item" data-view="customize">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4z"/><circle cx="18" cy="18" r="2.5"/></svg>
+          <span>Theme & Layout</span>
+        </button>
+        <button class="nav-item" data-view="audio">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>
+          <span>Audio & EQ</span>
+        </button>
+        <button class="nav-item" data-view="admin">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
+          <span>Admin</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-section">
+        <div class="sidebar-section-header">
+          <span>Your Playlists</span>
+          <button class="icon-btn-sm" id="btn-sidebar-new-playlist" title="Create playlist">+</button>
+        </div>
+        <div id="sidebar-playlists" class="sidebar-playlists"></div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="sync-pill" id="sync-status-pill" title="Real-time session sync">
+          <span class="dot"></span>
+          <span id="sync-status-text">Local Mode</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Scrollable Viewport -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="mobile-brand">
+            <img src="/assets/wow-music-logo.png" alt="Wow Music" class="mobile-brand-img" />
+          </div>
+          <div class="topbar-pills" id="topbar-mode-pills">
+            <button class="chip-btn" data-quick-theme="light" title="Light mode">Light</button>
+            <button class="chip-btn" data-quick-theme="dark" title="Dark mode">Dark</button>
+            <button class="chip-btn" data-quick-theme="amoled" title="AMOLED black mode">AMOLED</button>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button class="chip-btn accent-outline" id="btn-open-queue" title="Open playback queue">
+            Queue <span id="queue-count-badge" class="badge">0</span>
+          </button>
+          <button class="btn-primary-sm" id="btn-auth-trigger">Sign In</button>
+        </div>
+      </header>
+
+      <main id="main-content" class="main-content" tabindex="-1"></main>
+    </div>
+
+    <!-- Slide-In Queue Panel (Desktop & Overlay) -->
+    <aside id="queue-drawer" class="queue-drawer hidden" aria-label="Playback queue">
+      <div class="drawer-header">
+        <div>
+          <h3>Up Next Queue</h3>
+          <p class="muted small">Drag tracks to reorder live</p>
+        </div>
+        <button class="icon-btn" id="btn-close-queue" aria-label="Close queue">✕</button>
+      </div>
+      <div id="queue-list" class="queue-list"></div>
+    </aside>
+  </div>
+
+  <!-- Bottom Persistent Player Bar -->
+  <footer class="player-bar" aria-label="Now playing controls">
+    <div class="player-track" id="player-expand-trigger" role="button" tabindex="0" title="Expand full-screen player">
+      <img id="mini-cover" class="mini-cover" alt="Album cover" />
+      <div class="mini-meta">
+        <div id="mini-title" class="mini-title">Select a track</div>
+        <div id="mini-artist" class="mini-artist">Wow Music Studio</div>
+      </div>
+      <button class="icon-btn" id="btn-mini-like" aria-label="Like track" title="Like">♡</button>
+    </div>
+
+    <div class="player-center">
+      <div class="transport-controls">
+        <button class="icon-btn" id="btn-shuffle" title="Shuffle">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-prev" title="Previous track">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+        </button>
+        <button class="play-fab" id="btn-play-pause" title="Play / Pause" aria-label="Play or pause">
+          <svg id="icon-play" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          <svg id="icon-pause" class="hidden" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-next" title="Next track">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor"><path d="M16 6h2v12h-2zm-10 12l8.5-6L6 6z"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-repeat" title="Repeat mode">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+          <span id="repeat-one-dot" class="repeat-one hidden">1</span>
+        </button>
+      </div>
+      <div class="seek-row">
+        <span id="time-current" class="time-label">0:00</span>
+        <input id="seek-slider" type="range" min="0" max="1000" value="0" aria-label="Seek position" />
+        <span id="time-total" class="time-label">0:00</span>
+      </div>
+    </div>
+
+    <div class="player-right">
+      <button class="pill-quality" id="btn-mini-quality" title="Audio quality tier">HIGH</button>
+      <button class="icon-btn" id="btn-mini-download" title="Download for offline">↓</button>
+      <button class="icon-btn" id="btn-mini-queue" title="Toggle queue">≡</button>
+      <div class="volume-wrap">
+        <button class="icon-btn" id="btn-mute" title="Mute / Unmute">🔊</button>
+        <input id="volume-slider" type="range" min="0" max="1" step="0.01" value="0.82" aria-label="Volume" />
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <button class="mobile-nav-btn active" data-view="home">Home</button>
+    <button class="mobile-nav-btn" data-view="search">Search</button>
+    <button class="mobile-nav-btn" data-view="singers">Singers</button>
+    <button class="mobile-nav-btn" data-view="library">Library</button>
+    <button class="mobile-nav-btn" data-view="audio">EQ</button>
+  </nav>
+
+  <!-- Full-Screen Now Playing Sheet -->
+  <div id="fullscreen-player" class="fs-player hidden" role="dialog" aria-modal="true" aria-label="Full screen player">
+    <div class="fs-backdrop" id="fs-backdrop"></div>
+    <div class="fs-inner">
+      <div class="fs-topbar">
+        <button class="icon-btn" id="btn-fs-close" aria-label="Minimize player">⌄</button>
+        <div class="fs-context">
+          <span class="muted xs">PLAYING FROM</span>
+          <strong id="fs-source-label">Home Feed</strong>
+        </div>
+        <button class="chip-btn" id="btn-fs-sleep">Sleep: Off</button>
+      </div>
+      <div class="fs-body">
+        <div class="fs-art-col">
+          <img id="fs-cover" class="fs-cover" alt="Current album artwork" />
+          <canvas id="visualizer-canvas" width="420" height="72" aria-label="Live audio spectrum"></canvas>
+        </div>
+        <div class="fs-info-col">
+          <div class="fs-title-row">
+            <div>
+              <h2 id="fs-title">Select a track</h2>
+              <p id="fs-artist" class="muted">—</p>
+              <div class="fs-badges">
+                <span id="fs-language-badge" class="tag accent">ALL</span>
+                <span id="fs-quality-badge" class="tag">AAC 320 kbps</span>
+                <span id="fs-mood-badge" class="tag">—</span>
+                <span id="fs-bpm-badge" class="tag">—</span>
+                <span id="fs-crossfade-badge" class="tag">Crossfade 4s</span>
+              </div>
+            </div>
+            <button class="icon-btn lg" id="btn-fs-like" title="Like track">♡</button>
+          </div>
+          <div class="fs-seek">
+            <input id="fs-seek-slider" type="range" min="0" max="1000" value="0" aria-label="Seek track" />
+            <div class="fs-time-row">
+              <span id="fs-time-current">0:00</span>
+              <span id="fs-time-total">0:00</span>
+            </div>
+          </div>
+          <div class="fs-transport">
+            <button class="icon-btn" id="btn-fs-shuffle" title="Shuffle">⇄</button>
+            <button class="icon-btn lg" id="btn-fs-prev" title="Previous">⏮</button>
+            <button class="play-fab lg" id="btn-fs-play" title="Play/Pause">▶</button>
+            <button class="icon-btn lg" id="btn-fs-next" title="Next">⏭</button>
+            <button class="icon-btn" id="btn-fs-repeat" title="Repeat">↻</button>
+          </div>
+          <div class="fs-actions">
+            <button class="chip-btn" id="btn-fs-download">↓ Offline Save</button>
+            <button class="chip-btn" id="btn-fs-open-eq">🎚 Open EQ</button>
+            <button class="chip-btn" id="btn-fs-add-pl">+ Add to Playlist</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reusable Modal Overlay (Auth / Playlist Creation / Add to Playlist) -->
+  <div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-card" id="modal-card"></div>
+  </div>
+
+  <!-- Docked In-App Official YouTube Full-Song Player -->
+  <section id="yt-player-dock" class="yt-dock hidden" aria-label="In-app YouTube player">
+    <div class="yt-dock-header">
+      <div style="min-width:0">
+        <div id="yt-dock-title" class="mini-title">YouTube Full Player</div>
+        <div id="yt-dock-sub" class="mini-artist">Official embedded playback</div>
+      </div>
+      <div style="display:flex;gap:4px">
+        <button class="icon-btn-sm" id="btn-yt-minimize" title="Minimize / Expand">—</button>
+        <button class="icon-btn-sm" id="btn-yt-close" title="Close player">×</button>
+      </div>
+    </div>
+    <div id="yt-dock-frame-wrap" class="yt-frame-wrap"></div>
+  </section>
+
+  <!-- Toast Stack -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
